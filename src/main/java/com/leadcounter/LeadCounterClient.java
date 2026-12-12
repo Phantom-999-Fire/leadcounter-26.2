@@ -32,7 +32,7 @@ public class LeadCounterClient implements ClientModInitializer {
     static int countLeads(Minecraft client) {
         if (!CONFIG.enabled || client.level == null || client.player == null) return 0;
         int n = 0;
-        for (Entity entity : client.level.getAllEntities()) {
+        for (Entity entity : client.level.entitiesForRendering()) {
             if (entity instanceof Mob mob && mob.getLeashHolder() == client.player) {
                 n++;
             }
