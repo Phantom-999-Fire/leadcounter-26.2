@@ -36,11 +36,12 @@ public final class LeadCounterHud {
 
         // Ab 1.21.6 braucht Text ARGB (Alpha im oberen Byte), sonst ist er unsichtbar.
         int color = (alpha(cfg.textOpacity) << 24) | cfg.textColor;
-        graphics.pose().pushPose();
-        graphics.pose().translate(x, y, 0);
-        graphics.pose().scale(s, s, 1f);
+            var matrices = graphics.pose();
+        matrices.pushMatrix();
+        matrices.translate(x, y);
+        matrices.scale(s, s);
         graphics.text(font, text, 0, 0, color, false);
-        graphics.pose().popPose();
+        matrices.popMatrix();
     }
 
     static int[] place(LeadCounterConfig.Anchor anchor, int sw, int sh, int w, int h, int offX, int offY) {
